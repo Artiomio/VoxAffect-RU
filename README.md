@@ -244,6 +244,25 @@ Install PyTorch separately for the target machine. For CUDA, use the official
 PyTorch selector and match the command to your driver. The local GPU experiments
 were run with a CUDA-enabled PyTorch build on an NVIDIA GeForce RTX 3060.
 
+## Run Tests
+
+Automated regression tests cover the audio feature pipeline, label mappings,
+balanced subset creation, cache serialization, the compact CNN forward pass,
+and the local FastAPI API. All tests use synthetic input data; DUSHA downloads,
+GPU access, and trained checkpoint files are **not** required.
+
+Install the development dependencies after the regular project requirements
+and an appropriate PyTorch build:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+The GitHub Actions test workflow installs CPU-only PyTorch and runs the same
+suite on pull requests and pushes. See
+[`QUALITY_AUDIT.md`](QUALITY_AUDIT.md) for its scope and limitations.
+
 ## Reproduce The Main CNN Result
 
 Assuming DUSHA is available at `data/dusha_emotion_audio/data`:

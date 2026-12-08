@@ -86,13 +86,21 @@ def extract_log_mel(
     else:
         audio = audio[:target_len]
 
+    # Passing None explicitly overrides librosa's FFT defaults and can raise
+    # ParameterError. Only forward optional values when the caller supplies them.
+    spectrogram_kwargs: dict[str, int] = {}
+    if n_fft is not None:
+        spectrogram_kwargs["n_fft"] = n_fft
+    if hop_length is not None:
+        spectrogram_kwargs["hop_length"] = hop_length
+    if win_length is not None:
+        spectrogram_kwargs["win_length"] = win_length
+
     mel = librosa.feature.melspectrogram(
         y=audio,
         sr=sample_rate,
         n_mels=n_mels,
-        n_fft=n_fft,
-        hop_length=hop_length,
-        win_length=win_length,
+        **spectrogram_kwargs,
     )
     log_mel = librosa.power_to_db(mel, ref=np.max)
     mean = float(log_mel.mean())
