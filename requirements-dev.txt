@@ -1,0 +1,3 @@
+# Test-only dependencies. Install PyTorch separately for the target platform.
+pytest>=8.0,<10
+httpx>=0.27,<1
